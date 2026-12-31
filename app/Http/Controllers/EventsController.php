@@ -1,0 +1,61 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use App\Models\Event;
+
+class EventsController extends Controller
+{
+    public function index(){
+        $events = Event::all();
+        return view('events.index', compact('events'));
+    }
+
+    public function create(){
+        $event = new Event();
+        return view('events.create', compact('event'));
+    }
+
+    public function store(Request $request)
+    {
+        $data = $this->validateData($request);
+        Event::create($data);
+        return redirect()->route('events.index')->with('message', 'Event has been created successfully');
+    }
+
+    public function show(Event $event)
+    {
+        return view('events.show', compact('event'));
+    }
+
+    public function edit(Event $event)
+    {
+        return view('events.edit', compact('event'));
+    }
+
+    public function update(Request $request, Event $event)
+    {
+        $data = $this->validateData($request);
+        $event->update($data);
+        return redirect()->route('events.index')->with('message', 'Event details have been updated successfully');
+    }
+
+    public function destroy(Event $event)
+    {
+        $event->delete();
+        return back()->with('message', 'Event has been deleted successfully');
+    }
+
+    private function validateData(Request $request): array
+    {
+        return $request->validate([
+            'title' => 'required|string|max:255',
+            'description' => 'required|string',
+            'location' => 'required|string|max:255',
+            'date' => 'required|date',
+            'capacity' => 'required|integer|min:1',
+            'status' => 'required|in:planned,postponed,cancelled,held',
+        ]);
+    }
+}
