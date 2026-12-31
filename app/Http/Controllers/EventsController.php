@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Event;
+use App\Rules\ValidAddress;
 
 class EventsController extends Controller
 {
@@ -52,7 +53,7 @@ class EventsController extends Controller
         return $request->validate([
             'title' => 'required|string|max:255',
             'description' => 'required|string',
-            'location' => 'required|string|max:255',
+            'location' => ['bail', 'required', 'string', 'max:255', new ValidAddress],
             'date' => 'required|date',
             'capacity' => 'required|integer|min:1',
             'status' => 'required|in:planned,postponed,cancelled,held',
