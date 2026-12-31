@@ -12,7 +12,7 @@ class Event extends Model
 
     protected $fillable = ['title', 'description', 'location', 'date', 'capacity', 'status'];
 
-    protected $casts = ['event_date' => 'datetime'];
+    protected $casts = ['date' => 'datetime'];
 
     public function registrations(): HasMany
     {

@@ -19,7 +19,7 @@ return new class extends Migration
             $table->dateTime('date');
             $table->integer('capacity');
             $table->enum('status', ['cancelled', 'postponed', 'planned', 'held'])->default('planned');
-            $table->string('slug');
+            $table->string('slug')->unique();
             $table->timestamps();
         });
     }
