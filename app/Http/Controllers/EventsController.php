@@ -48,7 +48,7 @@ class EventsController extends Controller
 
     public function destroy(Event $event){
         $event->delete();
-        return back()->with('message', 'Event has been deleted successfully');
+        return redirect()->route('events.index')->with('message', 'Event has been deleted successfully');
     }
 
     private function validateData(Request $request): array{

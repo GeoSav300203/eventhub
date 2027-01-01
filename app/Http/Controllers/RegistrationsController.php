@@ -63,7 +63,7 @@ class RegistrationsController extends Controller
 
     public function destroy(Registration $registration){
         $registration->delete();
-        return back()->with('message', 'Registration has been deleted successfully');
+        return redirect()->route('registrations.index')->with('message', 'Registration has been deleted successfully');
     }
 
     private function validateData(Request $request): array{

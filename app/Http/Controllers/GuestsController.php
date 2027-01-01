@@ -55,6 +55,6 @@ class GuestsController extends Controller
 
     public function destroy(Guest $guest){
         $guest->delete();
-        return back()->with('message', 'Guest has been deleted successfully');
+        return redirect()->route('guests.index')->with('message', 'Guest has been deleted successfully');
     }
 }

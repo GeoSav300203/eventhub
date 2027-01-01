@@ -36,9 +36,9 @@
                         <td>{{ $registration->reserved_spots }}</td>
                         <td>{{ ucfirst($registration->status) }}</td>
                         <td width="150">
-                            <a href="{{ route('registrations.show', $event) }}" class="btn btn-sm btn-circle btn-outline-info" title="Show"><i class="fa fa-eye"></i></a>
-                            <a href="{{ route('registrations.edit', $event) }}" class="btn btn-sm btn-circle btn-outline-secondary" title="Edit"><i class="fa fa-edit"></i></a>
-                            <a href="#" class="btn btn-sm btn-circle btn-outline-danger" title="Delete"><i class="fa fa-times"></i></a>
+                            <a href="{{ route('registrations.show', $registration) }}" class="btn btn-sm btn-circle btn-outline-info" title="Show"><i class="fa fa-eye"></i></a>
+                            <a href="{{ route('registrations.edit', $registration) }}" class="btn btn-sm btn-circle btn-outline-secondary" title="Edit"><i class="fa fa-edit"></i></a>
+                            <a href="{{ route('registrations.destroy', $registration) }}" class="btn-delete btn-sm btn-circle btn-outline-danger" title="Delete"><i class="fa fa-times"></i></a>
                         </td>
                     </tr>
                 @endforeach

@@ -34,9 +34,9 @@
                         <td>{{ $guest->email }}</td>
                         <td>{{ $guest->phone }}</td>
                         <td width="150">
-                            <a href="{{ route('guests.show', $event) }}" class="btn btn-sm btn-circle btn-outline-info" title="Show"><i class="fa fa-eye"></i></a>
-                            <a href="{{ route('guests.edit', $event) }}" class="btn btn-sm btn-circle btn-outline-secondary" title="Edit"><i class="fa fa-edit"></i></a>
-                            <a href="#" class="btn btn-sm btn-circle btn-outline-danger" title="Delete"><i class="fa fa-times"></i></a>
+                            <a href="{{ route('guests.show', $guest) }}" class="btn btn-sm btn-circle btn-outline-info" title="Show"><i class="fa fa-eye"></i></a>
+                            <a href="{{ route('guests.edit', $guest) }}" class="btn btn-sm btn-circle btn-outline-secondary" title="Edit"><i class="fa fa-edit"></i></a>
+                            <a href="{{ route('guests.destroy', $guest) }}" class="btn-delete btn-sm btn-circle btn-outline-danger" title="Delete"><i class="fa fa-times"></i></a>
                         </td>
                     </tr>
                 @endforeach

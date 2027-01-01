@@ -58,7 +58,7 @@
                 <div class="form-group row mb-0">
                   <div class="col-md-9 offset-md-3">
                       <a href="{{ route('events.edit', $event) }}" class="btn btn-info">Edit</a>
-                      <a href="{{ route('events.destroy', $event) }}" class="btn btn-outline-danger">Delete</a>
+                      <a href="{{ route('events.destroy', $event) }}" class="btn-delete btn btn-outline-danger">Delete</a>
                       <a href="{{ route('events.index') }}" class="btn btn-outline-secondary">Back</a>
                   </div>
                 </div>
