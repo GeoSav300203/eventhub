@@ -11,22 +11,24 @@ use Illuminate\Validation\ValidationException;
 
 class RegistrationsController extends Controller
 {
-    public function index()
-    {
-        $registrations = Registration::with(['guest', 'event'])->get();
+    public function index(Request $request){
+        $registrations = Registration::with(['guest', 'event'])
+            ->when($request->query('event'), fn ($query, $title) =>
+            $query->whereHas('event', fn ($q) => $q->where('title', 'like', "%{$title}%")))
+            ->when($request->query('guest'), fn ($query, $name) =>
+            $query->whereHas('guest', fn ($q) => $q->where('name', 'like', "%{$name}%")))
+            ->get();
         return view('registrations.index', compact('registrations'));
     }
 
-    public function create()
-    {
+    public function create(){
         $registration = new Registration();
         $guests = Guest::orderBy('name')->get();
         $events = $this->availableEvents();
         return view('registrations.create', compact('registration', 'guests', 'events'));
     }
 
-    public function store(Request $request)
-    {
+    public function store(Request $request){
         $data = $this->validateData($request);
 
         DB::transaction(function () use ($data) {
@@ -37,21 +39,18 @@ class RegistrationsController extends Controller
         return redirect()->route('registrations.index')->with('message', 'Registration has been created successfully');
     }
 
-    public function show(Registration $registration)
-    {
+    public function show(Registration $registration){
         $registration->load(['guest', 'event']);
         return view('registrations.show', compact('registration'));
     }
 
-    public function edit(Registration $registration)
-    {
+    public function edit(Registration $registration){
         $guests = Guest::orderBy('name')->get();
         $events = $this->availableEvents($registration);
         return view('registrations.edit', compact('registration', 'guests', 'events'));
     }
 
-    public function update(Request $request, Registration $registration)
-    {
+    public function update(Request $request, Registration $registration){
         $data = $this->validateData($request);
 
         DB::transaction(function () use ($data, $registration) {
@@ -62,14 +61,12 @@ class RegistrationsController extends Controller
         return redirect()->route('registrations.index')->with('message', 'Registration has been updated successfully');
     }
 
-    public function destroy(Registration $registration)
-    {
+    public function destroy(Registration $registration){
         $registration->delete();
         return back()->with('message', 'Registration has been deleted successfully');
     }
 
-    private function validateData(Request $request): array
-    {
+    private function validateData(Request $request): array{
         return $request->validate([
             'guest_id' => 'required|exists:guests,id',
             'event_id' => 'required|exists:events,id',
@@ -78,8 +75,7 @@ class RegistrationsController extends Controller
         ]);
     }
 
-    private function checkBooking(array $data, ?Registration $current = null): void
-    {
+    private function checkBooking(array $data, ?Registration $current = null): void{
         // A cancelled booking takes no spots
         if ($data['status'] === 'cancelled') {
             return;
@@ -114,8 +110,7 @@ class RegistrationsController extends Controller
         }
     }
 
-    private function availableEvents(?Registration $current = null)
-    {
+    private function availableEvents(?Registration $current = null){
         return Event::withSum(['registrations as booked_spots' => fn ($query) => $query->where('status', 'confirmed')], 'reserved_spots')
         ->whereIn('status', ['planned', 'postponed'])
         ->orderBy('date')

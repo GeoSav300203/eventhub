@@ -15,6 +15,7 @@
         </div>
       </div>
       <div class="card-body">
+        @include('events._filter')
         <table class="table table-striped table-hover">
           <thead>
             <tr>
