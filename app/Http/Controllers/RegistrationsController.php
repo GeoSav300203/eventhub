@@ -21,7 +21,7 @@ class RegistrationsController extends Controller
     {
         $registration = new Registration();
         $guests = Guest::orderBy('name')->get();
-        $events = Event::orderBy('date')->get();
+        $events = $this->availableEvents();
         return view('registrations.create', compact('registration', 'guests', 'events'));
     }
 
@@ -46,7 +46,7 @@ class RegistrationsController extends Controller
     public function edit(Registration $registration)
     {
         $guests = Guest::orderBy('name')->get();
-        $events = Event::orderBy('date')->get();
+        $events = $this->availableEvents($registration);
         return view('registrations.edit', compact('registration', 'guests', 'events'));
     }
 
@@ -112,5 +112,14 @@ class RegistrationsController extends Controller
         if ($data['reserved_spots'] > $available) {
             throw ValidationException::withMessages(['reserved_spots' => "Only {$available} spots are left."]);
         }
+    }
+
+    private function availableEvents(?Registration $current = null)
+    {
+        return Event::withSum(['registrations as booked_spots' => fn ($query) => $query->where('status', 'confirmed')], 'reserved_spots')
+        ->whereIn('status', ['planned', 'postponed'])
+        ->orderBy('date')
+        ->get()
+        ->filter(fn ($event) => $event->capacity > $event->booked_spots || $event->id == $current?->event_id);
     }
 }
